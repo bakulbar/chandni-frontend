@@ -1,0 +1,94 @@
+<div class="container mt-5">
+
+  <!-- Header -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h3 class="mb-0">Available Flights</h3>
+    <button class="btn btn-outline-secondary btn-sm" routerLink="/">
+      ← Modify Search
+    </button>
+  </div>
+
+  <!-- Empty State -->
+  <div *ngIf="flights.length === 0" class="alert alert-info text-center">
+    No flights found for selected criteria.
+  </div>
+
+  <!-- Flight Cards -->
+  <div *ngFor="let flight of flights" class="card shadow-sm mb-4 border-0">
+
+    <div class="card-body">
+
+      <!-- Airline + Cabin -->
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+          <h5 class="fw-semibold mb-1">
+            {{ flight.airline }}
+          </h5>
+          <small class="text-muted">
+            Flight {{ flight.flightNumber }} • {{ flight.cabinClass }}
+          </small>
+        </div>
+
+        <div class="text-end">
+          <span class="badge bg-light text-dark border">
+            Direct
+          </span>
+        </div>
+      </div>
+
+      <hr />
+
+      <!-- Time Section -->
+      <div class="row text-center align-items-center">
+
+        <div class="col-md-4">
+          <div class="fs-5 fw-bold">
+            {{ flight.origin }}
+          </div>
+          <small class="text-muted">
+            {{ flight.departureTime | date:'HH:mm' }}
+          </small>
+        </div>
+
+        <div class="col-md-4">
+          <div class="text-muted small">
+            {{ flight.duration }}
+          </div>
+          <div>✈</div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="fs-5 fw-bold">
+            {{ flight.destination }}
+          </div>
+          <small class="text-muted">
+            {{ flight.arrivalTime | date:'HH:mm' }}
+          </small>
+        </div>
+
+      </div>
+
+      <hr />
+
+      <!-- Bottom Section -->
+      <div class="d-flex justify-content-between align-items-center">
+
+        <div>
+          <small class="text-muted">
+            Baggage: {{ flight.baggage }}
+          </small>
+        </div>
+
+        <div class="text-end">
+          <div class="fs-4 fw-bold text-success">
+            ₹ {{ flight.totalPrice }}
+          </div>
+          <small class="text-muted">Total Price</small>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+</div>

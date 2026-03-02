@@ -1,0 +1,62 @@
+<div class="container mt-5">
+  <div class="card shadow">
+    <div class="card-body">
+      <h4 class="mb-4">One-Way Flight Search</h4>
+
+      <form [formGroup]="form" (ngSubmit)="onSubmit()">
+
+        <div class="row mb-3">
+          <div class="col-md-6">
+            <label class="form-label">From</label>
+            <input type="text" class="form-control text-uppercase" maxlength="3" formControlName="from"
+              placeholder="e.g. DXB">
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">To</label>
+            <input type="text" class="form-control" formControlName="to" placeholder="e.g. MCT">
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Departure Date</label>
+          <input type="date" class="form-control" formControlName="departureDate">
+        </div>
+
+        <div class="row mb-3">
+          <div class="col-md-4">
+            <label class="form-label">Adults</label>
+            <input type="number" min="1" class="form-control" formControlName="adults">
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label">Children</label>
+            <input type="number" min="0" class="form-control" formControlName="children">
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label">Infants</label>
+            <input type="number" min="0" class="form-control" formControlName="infants">
+          </div>
+        </div>
+
+        <button class="btn btn-primary w-100" [disabled]="loading">
+          {{ loading ? 'Searching...' : 'Search Flights' }}
+        </button>
+
+      </form>
+
+      <!-- 🔥 ADD LOADING HERE -->
+      <div *ngIf="loading" class="text-center mt-4">
+        <div class="spinner-border text-primary"></div>
+        <div class="mt-2 text-muted">Searching best fares...</div>
+      </div>
+
+      <!-- Error -->
+      <div *ngIf="error" class="alert alert-danger mt-3">
+        {{ error }}
+      </div>
+
+    </div>
+  </div>
+</div>
